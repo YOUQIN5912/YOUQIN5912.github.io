@@ -1,0 +1,59 @@
+---
+layout: default
+title: Experience & Personal Life
+permalink: /experience/
+excerpt: A journey through Beijing, Trondheim, Tennessee and Oslo, from doctoral research to functional oxides.
+places:
+  - city: Beijing
+    water: Kunming Lake
+    country: China
+    scene: A ferry crosses the lake beneath the tiled roofs of the Summer Palace.
+    institution: University of Science and Technology Beijing
+    description: I completed my PhD in electrochemistry with Professor Hongmin Zhu in Beijing, China.
+  - city: Trondheim
+    water: Nidelva
+    country: Norway
+    scene: Rows of timber warehouses stand on pilings along the river, their colours reflected in the water.
+    institution: Norwegian University of Science and Technology
+    description: At NTNU in Trondheim, Norway, I worked as a postdoctoral researcher in the Functional Materials and Materials Chemistry group (FACET).
+  - city: Tennessee
+    water: Tennessee River, Knoxville
+    country: USA
+    scene: The arches of the Henley Street Bridge frame the wooded banks of the Tennessee River.
+    institution: Oak Ridge National Laboratory and the University of Tennessee, Knoxville
+    description: In Tennessee, USA, I studied local structure in functional materials using neutron scattering and atomistic modelling.
+  - city: Oslo
+    water: Oslofjord
+    country: Norway
+    scene: Back in Norway, the white roof of the Opera House slopes down to the water’s edge.
+    institution: University of Oslo
+    description: In the Electrochemistry group, I study redox exsolution and hydration in functional oxides for electrochemical energy conversion.
+---
+<main class="journey">
+  <h1>Experience &amp; Personal Life</h1>
+  <nav class="route" aria-label="Explore four shorelines">
+    {% for place in page.places %}
+    <a href="#{{ place.city | downcase }}"><span>0{{ forloop.index }}</span> {{ place.city }}</a>
+    {% endfor %}
+  </nav>
+  <div aria-live="polite">
+    {% for place in page.places %}
+    {% assign name = place.city | downcase %}
+    <section id="{{ name }}">
+      <div class="panorama">
+        <img src="{{ '/assets/images/atlas/' | append: name | append: '.webp' | relative_url }}" alt="{{ place.scene | escape }}">
+        <div>
+          <a href="/#world" class="eyeline"><svg aria-hidden="true"><use href="#map"/></svg>The Journey</a>
+          <p>{{ place.city }}</p>
+          <span>{{ place.water }} · {{ place.country }}</span>
+        </div>
+      </div>
+      <div class="shore-note">
+        <div><h2>{{ place.institution }}</h2><p>{{ place.description }}</p></div>
+        <aside><h3>Beyond the Lab</h3><p>{{ place.scene }}</p><small>AI-generated shoreline illustration</small></aside>
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+  <div class="journey-links"><a href="/cv/">View my CV →</a> <a href="/news/">Photographs and notes from research visits →</a></div>
+</main>

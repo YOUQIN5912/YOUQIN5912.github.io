@@ -1,32 +1,15 @@
 ---
 layout: default
-title: "Materials for functional and energy"
-excerpt: "Bo Jiang studies structure, defects and reactions in functional and energy materials."
+title: Materials science and electrochemical energy conversion
+excerpt: Bo Jiang studies atomic structure, defects and reactions in functional and energy materials at the University of Oslo.
 permalink: /
-author_profile: false
-redirect_from:
-  - /about/
-  - /about.html
 ---
-
-<main id="main-content" class="research-home">
-  <section class="research-home__intro" aria-labelledby="bo-jiang">
-    <div class="research-home__bio">
-      <h1 id="bo-jiang">{{ site.author.name | escape }}</h1>
-      <p class="research-home__affiliation">Materials researcher · University of Oslo</p>
-      <p>My research focuses on how atomic structure and defects govern the properties of crystalline, disordered, and nanostructured materials, including  functional and energy materials, ferroelectrics, batteries, catalysts, and high-entropy ceramics, both bulk and nano. I am currently in the Electrochemistry group at the University of Oslo, where I investigate redox exsolution and hydration in functional oxides for electrochemical energy conversion.</p>
-      <p>My work brings together synchrotron X-ray and neutron crystallography, pair distribution function analysis,  X-ray absorption spectroscopy, and atomistic modelling by Density Functional Theory (DFT) and  Ab Initio Molecular Dynamics (AIMD) . I use these methods to link local structure and chemical disorder to material behavior.</p>
-      <ul class="research-home__links" aria-label="Profiles and curriculum vitae">
-        <li><a href="{{ site.author.uri }}">UiO profile</a></li>
-        <li><a href="{{ site.author.googlescholar }}">Google Scholar</a></li>
-        <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
-      </ul>
-    </div>
-    <img class="research-home__portrait" src="{{ '/images/' | append: site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name | escape }}" width="1171" height="1436">
-  </section>
-
+<main id="main-content">
+{% include gateway.html %}
+<div class="research-home field-notes">
   <section class="research-home__research" aria-labelledby="home-research">
     <h2 id="home-research">Research</h2>
+    {% include specimen.html %}
     <div class="research-home__grid">
       {% for topic in site.data.research_topics %}
       <article class="research-card">
@@ -65,4 +48,5 @@ redirect_from:
 </li>
 </ul>
 </section>
+</div>
 </main>

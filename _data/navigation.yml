@@ -1,15 +1,14 @@
 main:
-  - title: "Research"
-    url: /research/
-  - title: "Publications"
-    url: /publications/
-  - title: "Software"
-    url: /software/
-  - title: "Facilities"
-    url: /facilities/
-  - title: "News & Activities"
-    url: /news/
-  - title: "CV"
-    url: /cv/
-  - title: "VASP Wiki"
-    url: /vasp-wiki/
+  - {title: Home, url: /, scene: The Gateway, art: gateway}
+  - {title: About Me, url: /about/, scene: The Explorer, art: explorer, pin: [56, 56]}
+  - {title: Research, url: /research/, scene: The Crystal Realm, art: crystal, pin: [82, 26]}
+  - {title: Publications, url: /publications/, scene: The Archive, art: archive, pin: [20, 25]}
+  - {title: Experience, url: /experience/, scene: The Journey, art: beijing, pin: [23, 84]}
+  - {title: Software, url: /software/, scene: The Workshop, art: explorer, pin: [19, 46]}
+more:
+  - {title: Facilities, url: /facilities/, scene: The Observatory, art: observatory, pin: [82, 51]}
+  - {title: VASP Wiki, url: /vasp-wiki/, scene: The Codex, art: archive, pin: [53, 14]}
+  - {title: News & Activities, url: /news/, scene: Field Notes, art: journey}
+  - {title: CV, url: /cv/, scene: The Record, art: explorer}
+contact:
+  - {title: Contact, url: /contact/, scene: The Outpost, art: outpost, pin: [85, 82]}

@@ -1,0 +1,291 @@
+@keyframes arrive { from { opacity:.35; transform:translateY(7px) } }
+.panorama div,.intro { animation:arrive .5s ease-out }
+:root {
+  --ink:#102f31; --pine:#072427; --paper:#f9f8f1; --gold:#f1d397; --white:#fff9e9;
+  --serif:Georgia,"Times New Roman",serif;
+}
+html { scroll-behavior:smooth; scroll-padding-top:18px }
+.atlas { padding:0; background:var(--paper); color:var(--ink); font:17px/1.7 "Segoe UI",Arial,sans-serif }
+.atlas a { text-underline-offset:.21em }
+.atlas :focus-visible { outline:3px solid #e69a39; outline-offset:4px }
+#reading:focus { outline:0 }
+.atlas :is(h1,h2,h3) { text-wrap:balance }
+.atlas button { cursor:pointer; font:inherit; color:inherit; background:none; border:0; padding:0 }
+.atlas :is(.skybar,.gateway,.world,.trail-footer,.panorama) a { color:inherit; text-decoration:none }
+.atlas :is(.skybar,.gateway,.world,.trail-footer,.panorama) svg {
+  width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; flex:none
+}
+.atlas-skip { position:absolute; top:-100px; left:20px; background:white; padding:10px; z-index:50 }
+.atlas-skip:focus { top:10px }
+.skybar,.hud,.wordmark,#sky-links,.contact-link,.actions,.actions a,.profiles,.controls,.eyeline,.trail-footer,.trail-footer nav { display:flex; align-items:center }
+.skybar,.trail-footer,.gateway,.world,.panorama,.specimen { background:var(--pine); color:var(--white) }
+.skybar {
+  position:relative; z-index:10; justify-content:space-between; gap:20px; min-height:84px; padding:0 4.6%;
+  border-bottom:1px solid #ffe8b22e; font-size:15px; font-weight:500
+}
+.at-gateway .skybar { position:absolute; inset:0 0 auto; background:linear-gradient(#041b20bf,#051e2380); backdrop-filter:blur(8px) }
+.wordmark { font:normal 28px var(--serif); gap:11px; letter-spacing:-.025em; white-space:nowrap }
+.atlas .wordmark svg { width:44px; height:48px; color:var(--gold); stroke-width:1.45 }
+#sky-links { gap:clamp(18px,2.55vw,48px) }
+#sky-links>a,.more-links summary { padding:12px 0; position:relative; cursor:pointer }
+#sky-links a:hover,.skybar summary:hover,.skybar [aria-current],.trail-footer a:hover,.profiles a:hover { color:var(--gold) }
+#sky-links>a[aria-current]::after { content:""; position:absolute; bottom:3px; left:0; width:100%; height:1px; background:var(--gold) }
+#sky-links>a[aria-current]::before { content:""; position:absolute; bottom:0; left:calc(50% - 3px); width:7px; height:7px; background:var(--gold); transform:rotate(45deg) }
+.more-links { position:relative }
+.more-links summary { list-style:none }
+.more-links summary::-webkit-details-marker { display:none }
+.more-links summary::after { content:""; display:inline-block; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-3px) rotate(45deg); margin-left:10px }
+.more-links div,#sky-links.open { background:#092829fa; border:1px solid #e7ce8d66; padding:9px; border-radius:12px; box-shadow:0 18px 50px #02161755 }
+.more-links div { position:absolute; top:100%; right:-15px; min-width:195px }
+.more-links a { display:block; padding:8px 14px }
+.more-links a:hover { background:#ffffff0c }
+.contact-link { gap:10px; padding:8px 20px; border:1px solid #f9dc9cc4; border-radius:30px }
+.atlas .contact-link svg { width:18px; color:var(--gold) }
+.contact-link:hover,.controls button:hover { background:#ffdf9922 }
+.menu-toggle,.no-js .controls,.no-js .specimen,.no-js .fjord figcaption { display:none }
+
+/* The photograph-free scene fills the viewport. Keep its landmarks in image coordinates. */
+.gateway { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; min-height:max(690px,100svh); padding:115px 7.3% 110px }
+.landscape,.gateway::after,.motes,.sunbeam { position:absolute; inset:0; pointer-events:none }
+.landscape { z-index:-3 }
+.sunbeam { background:radial-gradient(ellipse at 95% 8%,#ffeda85c,transparent 32%); animation:glimmer 7s infinite alternate ease-in-out; mix-blend-mode:screen }
+.gateway::after { content:""; z-index:-2; background:linear-gradient(90deg,#011619ab 0%,#021c20a3 23%,#03252a67 37%,transparent 62%),linear-gradient(0deg,#021b1ef2,transparent 22%,transparent 82%,#07282933) }
+.motes { z-index:-1; overflow:hidden }
+.motes i { position:absolute; width:3px; height:3px; background:#fff4ad; box-shadow:0 0 6px 2px #ffdc6180; border-radius:50%; animation:float 9s ease-in-out infinite }
+@keyframes float { 0%,100% { opacity:0; transform:translate(0,35px) } 40% { opacity:.95 } 90% { transform:translate(30px,-60px) } }
+@keyframes glimmer { from { opacity:.25 } to { opacity:1 } }
+.intro { text-shadow:0 2px 18px #00141988 }
+.intro p,.panorama p,.world p { margin:0 }
+.eyeline { font:600 13px/1.35 "Segoe UI",Arial,sans-serif; text-transform:uppercase; letter-spacing:.24em; gap:12px; color:var(--gold) }
+.eyeline::after { content:""; width:83px; height:1px; background:linear-gradient(90deg,var(--gold),transparent) }
+.intro h1 { color:var(--white); font:400 clamp(92px,8.9vw,158px)/1.03 var(--serif); letter-spacing:-.052em; margin:16px 0 20px -0.035em }
+.intro .role { font:normal clamp(26px,2.1vw,39px)/1.25 var(--serif); color:#ffe4ae }
+.intro .affiliation { font-size:clamp(17px,1.34vw,24px); letter-spacing:.028em; margin-top:3px }
+.intro .focus { max-width:25em; color:#e4ece7; font-size:clamp(16px,1.22vw,21px); line-height:1.65; margin:23px 0 32px; text-wrap:pretty }
+.actions { gap:16px; font-size:16px; font-weight:600; text-shadow:none }
+.actions a { gap:11px; justify-content:center; min-height:53px; padding:0 24px; border-radius:40px; border:1px solid #ffedbcaa; background:#06232888; transition:transform .25s,background .25s }
+.actions a:first-child { color:#102d2c; background:linear-gradient(110deg,#ffedbe,#edc680); border-color:#fff1c7; box-shadow:0 3px 25px #ffcf6726 }
+.actions a:hover { transform:translateY(-3px); background:#205251 }
+.actions a:first-child:hover { background:#fff0c8 }
+.hud { position:absolute; bottom:4%; left:4.6%; right:4.6%; justify-content:space-between }
+.profiles { gap:14px }
+.profiles a,.controls button { display:grid; place-items:center; font-size:21px; width:36px; height:42px }
+.profiles span { color:#0b2b2c; background:#fff9e9; border-radius:50%; font:700 14px/21px Arial; text-align:center; width:21px }
+.controls { gap:12px }
+.controls button { width:42px; border-radius:50%; border:1px solid #edd89e99; background:#031f2277 }
+.atlas .controls svg { width:19px }
+.paused .gateway *, .paused .gateway ::before { animation-play-state:paused }
+.world { min-height:85svh; display:grid; grid-template-columns:minmax(300px,1fr) 2.3fr; align-items:center; gap:4%; padding:6vw; background:radial-gradient(ellipse at 75%,#10444a,var(--pine) 68%) }
+.world h2 { font:normal clamp(36px,3.4vw,68px)/1.05 var(--serif); margin:23px 0 36px }
+.world nav a { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:500; padding:11px 0; border-top:1px solid #f9e3aa38 }
+.world nav span { font:italic 16px var(--serif); color:var(--gold) }
+.world .notes-link { display:inline-block; font-size:15px; margin-top:24px; border-bottom:1px solid var(--gold) }
+.island { position:relative; isolation:isolate }
+.island img { display:block; width:100%; height:auto; mask-image:radial-gradient(ellipse 69% 67% at center,black 59%,transparent 99%); border-radius:12px }
+.island a { position:absolute; transform:translate(-50%,-50%); border-radius:20px; white-space:nowrap; background:#06252af0; color:#fff7db; border:1px solid var(--gold); font:500 14px/1.3 "Segoe UI",sans-serif; padding:7px 15px; box-shadow:0 2px 15px #02171999; transition:.2s }
+.island a::before { content:""; display:inline-block; width:8px; height:8px; background:var(--gold); transform:rotate(45deg); margin-right:9px }
+.island a:is(:hover,:focus,.lit) { background:var(--gold); color:var(--ink); z-index:2; transform:translate(-50%,-50%) scale(1.08) }
+.world nav a:is(:hover,:focus,.lit) { color:var(--gold) }
+
+/* Reading surfaces and shared region entrances */
+.panorama { position:relative; min-height:clamp(210px,15.2vw,340px); display:grid; align-items:center; isolation:isolate; overflow:hidden }
+.panorama img,.panorama::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.panorama img { z-index:-2; object-position:77% center }
+.panorama::before { content:""; background:linear-gradient(90deg,#001d21e6,transparent 70%); z-index:-1 }
+.panorama div { width:min(87%,1120px); margin:auto }
+.panorama .eyeline { color:var(--gold); font-size:12px; width:fit-content }
+.panorama p { font:normal clamp(40px,4.2vw,78px)/1.2 var(--serif); margin-top:10px }
+.trail-footer { flex-wrap:wrap; justify-content:space-between; padding:42px 6%; gap:24px; font-size:15px }
+.trail-footer nav { flex-wrap:wrap; gap:10px 26px }
+.trail-footer small { border-top:1px solid #fff2; padding-top:20px; width:100%; color:#c4d9d2 }
+.atlas #main,.atlas .letter,.atlas .profile-sheet { margin:auto; padding:50px 5% 90px; width:min(100%,1060px); max-width:none }
+.atlas #main :is(.page,.archive,.page__inner-wrap) { float:none; padding:0; width:100%; margin:0 }
+.atlas .page__content,.atlas .letter { font-size:18px; line-height:1.75 }
+.atlas :is(.page__title,.research-home:not(.wiki-shell) h1) { font:normal clamp(36px,3.4vw,56px)/1.15 var(--serif); letter-spacing:-.025em; color:var(--ink); margin:0 0 24px }
+.atlas :is(.page__content,.letter,.field-notes) h2,.atlas .resource-hero h2 { font:normal clamp(28px,2.25vw,38px)/1.22 var(--serif); margin:40px 0 18px; padding-bottom:12px; color:#134941; border-bottom:1px solid #d6ceb6 }
+.atlas :is(.page__content,.letter) :is(li,p) { font-size:inherit }
+.atlas :is(.page__content,.letter,.field-notes,.profile-sheet) a:not(.btn) { color:#11685e }
+.atlas .page__content .academic-publication { padding:14px 0 20px; font-size:16px }
+.atlas .academic-publication h3 { font:normal 24px/1.3 var(--serif); margin-bottom:9px }
+.atlas .page__content .academic-publication p { font-size:16px }
+.atlas .field-notes { padding-top:20px }
+.atlas .research-card { background:#fffdf7; box-shadow:0 8px 28px #15333109; border-color:#dfd9c3; border-radius:10px }
+.atlas .research-card h3 { font:normal 24px/1.17 var(--serif) }
+.atlas .wiki-article { background:#fffefa; padding:clamp(14px,3vw,42px); border-radius:12px }
+.atlas .wiki-header h1 { font-family:var(--serif); font-weight:normal; letter-spacing:-.02em }
+.specimen label { color:var(--white) }
+.controls [hidden],.specimen [hidden] { display:none }
+.atlas #main { animation:none }
+.specimen label { display:flex; gap:15px; align-items:center; font:15px "Segoe UI",sans-serif; margin:18px 0 }
+.atlas input[type=range] { width:160px; margin:0; padding:0; accent-color:#42ab99; cursor:ew-resize }
+.specimen { display:grid; grid-template-columns:42% 1fr; gap:4%; align-items:center; padding:32px 5%; margin:0 0 30px; border-radius:14px; background:radial-gradient(circle at 22% 48%,#19534e,var(--pine) 52%) }
+.model { text-align:center }
+.model canvas { display:block; width:100%; height:auto }
+.model small { color:#c7ded6 }
+.specimen h3 { margin:0; font:normal 34px/1.2 var(--serif); color:var(--white) }
+.specimen p { font-size:16px; color:#d9e8e3; min-height:8.25em; margin:12px 0 }
+.atlas .specimen p a:not(.btn) { color:var(--gold) }
+.switches { display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 }
+.switches button { padding:6px 12px; border:1px solid #dbc48699; border-radius:22px; font-size:14px }
+.switches button[aria-pressed=true] { color:var(--pine); background:var(--gold) }
+@media(max-width:1050px) {
+  .skybar { min-height:72px; gap:18px }
+  .wordmark { font-size:24px }
+  .skybar .wordmark svg { width:37px }
+  .menu-toggle { display:grid; place-items:center; order:3; width:40px; height:44px }
+  .contact-link { margin-left:auto }
+  #sky-links { display:none; position:absolute; top:100%; right:4%; width:min(92%,400px); max-height:calc(100svh - 78px); overflow:auto }
+  #sky-links.open { display:block }
+  .no-js .skybar { flex-wrap:wrap; position:relative }
+  .no-js #sky-links { display:flex; position:static; flex-wrap:wrap; width:100%; order:3; gap:6px }
+  .no-js .menu-toggle { display:none }
+  #sky-links>a,.more-links summary { display:block; padding:9px 14px }
+  #sky-links>a::before,#sky-links>a::after { display:none }
+  .more-links div { position:static; box-shadow:none; border:none; padding:0 12px }
+  .world { grid-template-columns:1fr; gap:26px; padding:65px 6% }
+  .island { grid-row:1; width:100%; max-width:800px; margin:auto }
+  .world nav { display:grid; grid-template-columns:1fr 1fr; gap:0 5% }
+  .gateway { padding-inline:6% }
+  .intro .focus { max-width:22em }
+  .gateway::after { background:linear-gradient(90deg,#031e21cd,#03212989 39%,transparent 74%),linear-gradient(0deg,#021b1eec,transparent 25%) }
+}
+@media(max-width:760px), (max-aspect-ratio: 9/10) {
+  .gateway { align-items:flex-end; min-height:max(760px,100svh); padding:320px 6% 94px }
+  .landscape { height:65% }
+  .gateway::after { background:linear-gradient(0deg,#041f22 10%,#041f22ed 33%,#041f22a6 49%,transparent 66%) }
+  .intro h1 { font-size:clamp(68px,15vw,94px); margin:8px 0 9px }
+  .intro .role { font-size:25px }
+  .intro .affiliation { font-size:16px }
+  .intro .focus { max-width:31em; font-size:16px; margin:14px 0 21px; line-height:1.55 }
+  .eyeline { font-size:11px }
+  .actions { gap:10px; font-size:14px }
+  .actions a { padding:0 14px; gap:7px; min-height:47px }
+  .actions a svg { width:19px }
+  .hud { bottom:22px }
+  .profiles { gap:6px }
+  .profiles a { font-size:19px }
+  .controls { gap:9px }
+  .skybar { min-height:64px; gap:10px; padding-inline:5% }
+  .contact-link { font-size:14px; padding:5px 11px; gap:6px }
+  .skybar .wordmark { gap:7px; font-size:22px }
+  .skybar .wordmark svg { width:33px }
+  .world { padding:46px 5% }
+  .world nav { display:block }
+  .world h2 { margin:14px 0 26px }
+  .island a { font-size:12px; padding:6px 9px }
+  .island a::before { display:none }
+  .panorama { min-height:190px }
+  .panorama::before { background:linear-gradient(0deg,#001d21eb,transparent) }
+  .panorama div { margin:auto auto 22px }
+  .panorama p { font-size:36px }
+  .atlas #main,.atlas .letter,.atlas .profile-sheet { padding:32px 5% 50px }
+  .atlas .page__content,.atlas .letter { font-size:16px }
+  .specimen { display:block; padding:22px 6% }
+  .specimen h3 { margin-top:24px; font-size:29px }
+  .specimen p { min-height:0 }
+  .model { max-width:310px; margin:auto }
+  .switches button { padding:7px 9px; font-size:13px }
+}
+@media(max-width:390px) {
+  .actions a { padding:0 10px; font-size:13px }
+  .actions a svg { width:16px }
+  .contact-link svg { display:none }
+  .island a { font-size:11px; padding:6px }
+}
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto }
+  .atlas *, .atlas ::before { animation:none!important; transition:none!important }
+  .motes { display:none }
+}
+@media print {
+  .skybar,.panorama,.trail-footer,.world,.hud,.landscape,.gateway::after,.actions,.specimen { display:none }
+  .gateway { min-height:0; padding:0 }
+  .intro * { color:black!important; text-shadow:none }
+}
+
+/* The expedition follows normal page scrolling. */
+.js .prologue { height:calc(var(--stage,100svh) + 185svh); background:var(--pine) }
+.js .gateway { position:sticky; top:min(0px,100svh - var(--stage,100svh)) }
+.landscape img,.landscape canvas { position:absolute; width:100%; height:100%; max-width:none; inset:0; object-fit:cover; object-position:78% center }
+.landscape img:not(:first-child) { opacity:0; object-position:72% center }
+.landscape canvas { object-fit:fill }
+.chapter h2 { font:normal clamp(56px,6.4vw,112px)/1.01 var(--serif); margin:24px 0; letter-spacing:-.045em; color:var(--white) }
+.chapter .focus { max-width:26em }
+.atlas .actions button { border-radius:40px; padding:0 23px; min-height:53px; background:linear-gradient(110deg,#ffedbe,#edc680); color:var(--pine); font-weight:600 }
+.atlas .actions button:hover { background:#fff0c8 }
+.atlas .relic { position:absolute; z-index:2; border-radius:50%; transform:translate(-50%,-50%); touch-action:pan-y; cursor:grab }
+.relic span { position:absolute; top:100%; left:50%; transform:translateX(-50%); padding:5px 16px; border:1px solid #f5dd9eab; border-radius:18px; color:#fff4cb; font:500 14px/1.35 "Segoe UI",sans-serif; background:#052327d9; white-space:nowrap; pointer-events:none }
+.relic:active { cursor:grabbing }
+.relic:hover span { color:var(--pine); background:var(--gold) }
+.chapters { position:absolute; left:50%; transform:translateX(-50%); display:flex; justify-content:center; gap:20px; bottom:19px }
+.chapters::before { position:absolute; content:""; width:160%; height:1px; top:50%; background:linear-gradient(90deg,transparent,#ecd196ad 23% 77%,transparent) }
+.atlas .chapters button { width:38px; height:38px; position:relative; font:16px var(--serif); color:var(--gold) }
+.chapters button::before { content:""; position:absolute; inset:5px; background:#06252a; border:1px solid #efce89; z-index:-1; transform:rotate(45deg); transition:.25s }
+.chapters button:is(:hover,[aria-current])::before { background:var(--gold); box-shadow:0 0 16px #ebad4599,inset 0 0 0 2px #163b3c }
+.atlas .chapters button:is(:hover,[aria-current]) { color:#092829 }
+.chapters span { position:absolute; top:calc(100% + 8px); text-transform:uppercase; font-size:10px; letter-spacing:.18em; white-space:nowrap; font-weight:600 }
+.no-js :is(.chapters,.relic) { display:none }
+.gateway[data-part="2"]::after { background:linear-gradient(90deg,#100e23d9,transparent 67%),linear-gradient(0deg,#101225cf,transparent 25%) }
+.journey h1,.route,.shore-note,.journey-links { width:min(88%,1120px); margin-inline:auto }
+.journey h1 { margin-block:36px; font:normal clamp(36px,3.2vw,56px)/1.15 var(--serif); letter-spacing:-.025em }
+.route,.shore-note,.journey-links { display:flex; justify-content:space-between; gap:5% }
+.route { margin-bottom:26px; position:relative }
+.route::before { content:""; position:absolute; top:50%; width:100%; border-top:1px dashed #b29967 }
+.route a { font-weight:600; display:flex; align-items:center; position:relative; background:var(--paper); padding:6px 12px; gap:12px; color:var(--pine); text-decoration:none }
+.route span { display:grid; place-items:center; border:1px solid #ac915d; border-radius:50%; width:38px; height:38px; font:16px var(--serif) }
+.route a:is(:hover,[aria-current]) span { background:var(--pine); color:var(--gold) }
+.journey section[hidden] { display:none }
+.journey .panorama { min-height:clamp(290px,24vw,530px) }
+.journey .panorama img { object-position:60% 52% }
+.journey .panorama p { margin:14px 0 5px }
+.shore-note { margin-block:40px }
+.shore-note aside { flex:0 0 32%; border-left:1px solid #cdbd98; padding-left:4% }
+.shore-note :is(h2,h3) { font:normal clamp(25px,2vw,36px)/1.15 var(--serif); margin:0 0 14px }
+.shore-note p { margin:0 }
+.shore-note small { color:#596964 }
+.journey-links { margin-bottom:55px; flex-wrap:wrap }
+.journey-links a { color:#11685e }
+@media(max-width:850px) {
+  .route { gap:0 }
+  .route a { flex-direction:column; font-size:14px; padding:0 4px; gap:5px }
+  .route::before { top:19px }
+  .shore-note { display:block; margin-block:26px }
+  .shore-note aside { margin-top:25px }
+  .journey-links { gap:12px }
+}
+@media(max-width:760px), (max-aspect-ratio:9/10) {
+  .gateway { padding-bottom:118px; min-height:max(755px,100svh) }
+  .gateway[data-part="2"]::after { background:linear-gradient(0deg,#111325 29%,#111325bc 51%,transparent 67%) }
+  .landscape img { object-position:81% center }
+  .chapter h2 { font-size:clamp(43px,10vw,61px); margin:10px 0 }
+  .chapter .focus { font-size:15px; margin:12px 0 18px }
+  .atlas .actions button { padding:0 14px; min-height:47px }
+  .relic span { font-size:12px; padding:4px 9px }
+  .chapters { bottom:50px; gap:10px }
+  .chapters span { display:none }
+  .atlas .chapters button { width:34px; height:34px; font-size:14px }
+  .hud { bottom:13px }
+  .journey h1 { margin-block:24px; font-size:32px }
+  .route { width:96% }
+  .route a { font-size:clamp(12px,3.4vw,14px) }
+}
+@media(max-width:760px) and (max-height:790px) {
+  .gateway { padding-block:255px 106px; min-height:max(650px,100svh) }
+  .intro h1 { font-size:58px }
+  .intro .focus { font-size:14px; margin:10px 0 16px }
+  .chapter h2 { font-size:37px }
+  .chapter .eyeline::after,.gateway:not([data-part="0"]) .relic span { display:none }
+  .hud { bottom:8px }
+  .chapters { bottom:44px }
+}
+@media(max-width:360px) {
+  .actions a,.atlas .actions button { padding-inline:10px; font-size:13px }
+  .actions a svg { display:none }
+  .chapter .eyeline::after { display:none }
+}
+@media print {
+  .js .prologue { height:auto }
+  .js .gateway { position:relative }
+  .journey section[hidden] { display:block }
+  .relic { display:none }
+}
