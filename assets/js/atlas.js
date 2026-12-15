@@ -26,9 +26,10 @@
   if (route) {
     function visit() {
       const stops = [...route.querySelectorAll('a')];
-      const current = stops.find(stop => stop.hash === location.hash) || stops.at(-1);
+      const current = stops.find(stop => stop.hash === location.hash) || stops[0];
       stops.forEach(stop => {
-        document.querySelector(stop.hash).hidden = stop !== current;
+        const panel = document.querySelector(stop.hash);
+        panel.hidden = stop !== current;
         if (stop === current) stop.setAttribute('aria-current', 'location');
         else stop.removeAttribute('aria-current');
       });
@@ -43,9 +44,6 @@
     visit();
     window.addEventListener('popstate', visit);
   }
-  const pan = document.querySelector('.fjord input');
-  if (pan) pan.oninput = () => document.querySelector('.fjord img').style.objectPosition = pan.value + '% center';
-
   const hero = document.querySelector('.gateway');
   if (!hero) return;
   const map = document.querySelector('.world');
@@ -59,7 +57,6 @@
 
   const motion = document.querySelector('#motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const sky = hero.querySelector('.landscape');
   const motes = hero.querySelector('.motes');
   for (let n = 0; n < 42; n++) {
     const dot = document.createElement('i');
@@ -73,22 +70,11 @@
     motion.title = on ? 'Pause scene motion' : 'Resume scene motion';
     motion.querySelector('use').setAttribute('href', on ? '#pause' : '#play');
     motion.hidden = reduced.matches;
-    sky.style.removeProperty('--dx');
-    sky.style.removeProperty('--dy');
+    hero.dispatchEvent(new Event('motionchange'));
   }
   setMotion(!reduced.matches);
   reduced.onchange = () => setMotion(!reduced.matches);
   motion.onclick = () => setMotion(document.body.classList.contains('paused'));
-  hero.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || document.body.classList.contains('paused')) return;
-    sky.style.setProperty('--dx', (0.5-event.clientX/innerWidth)*7 + 'px');
-  });
-  window.addEventListener('scroll', () => {
-    if (!document.body.classList.contains('paused')) {
-      sky.style.setProperty('--dy', Math.min(scrollY,hero.offsetHeight)*.16 + 'px');
-    }
-  }, {passive:true});
-
   // A quiet wind bed and a slowly moving open chord, generated only on request.
   const sound = document.querySelector('#ambience');
   let audio;

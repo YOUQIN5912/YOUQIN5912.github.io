@@ -13,6 +13,7 @@ author_profile: false
     <nav class="software-sidebar__nav" aria-label="Software categories">
       <ul class="wiki-chapters">
         <li><a href="#overview">Overview</a></li>
+        <li><a href="#teaching">Teaching</a></li>
         {% for group in site.data.software %}
         <li>
           <a class="software-category software-category--{{ group.id }}" href="#{{ group.id }}">
@@ -35,6 +36,19 @@ author_profile: false
     <div class="wiki-content">
       <p class="software-overview">Tools and resources for structural characterisation, atomistic modelling, and data analysis. I share practical SOPs, tutorials and workshop notes below, covering workflows from laboratory diffraction to synchrotron PDF and XAS.</p>
       <p><a href="https://www.youtube.com/@qinyou7272">YouTube · @qinyou7272</a></p>
+
+<section class="software-workshops" aria-labelledby="teaching">
+  <h2 id="teaching">Teaching</h2>
+  <p>These workshop slides, practical exercises and recordings follow the path from raw diffraction and absorption data to structural models.</p>
+  <h3>Diffraction and total scattering</h3>
+  <p>Start with the <a href="#xrd-pdf-xas-workshop">materials characterisation workshop</a>. Follow the <a href="#fit2d-macro-video">Fit2D demonstration</a> to reduce diffraction data, then explore <a href="#topas-bm01-sop">Rietveld refinement in TOPAS</a>.</p>
+  <p>For large-box modelling, work through the <a href="#gsasii-rmc-tutorial">GSAS-II tutorial</a> and watch <a href="#rmcprofile-video">Running RMCProfile fits</a>.</p>
+  <h3>X-ray absorption spectroscopy</h3>
+  <p>Follow my demonstrations of <a href="#athena-exafs-video">processing Co spectra in Athena</a> and <a href="#artemis-exafs-video">fitting EXAFS in Artemis</a>. The <a href="#xas">XAS collection</a> includes school lectures and hands-on exercises.</p>
+  <h3>Computational materials science</h3>
+  <p>The <a href="/vasp-wiki/">UiO VASP Wiki</a> preserves the group's computational notes. Treat its cluster instructions as historical. For modelling tools, see <a href="#modelling">atomistic modelling</a>.</p>
+  {% for post in site.teaching reversed %}{% include archive-single.html %}{% endfor %}
+</section>
 
 <section class="software-workshops" aria-labelledby="workshop-materials">
 <h2 id="workshop-materials">Tutorials &amp; workshop materials</h2>

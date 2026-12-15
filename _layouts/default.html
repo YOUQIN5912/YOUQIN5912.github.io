@@ -21,7 +21,7 @@
     {% include atlas-icons.html %}
     {% include masthead.html %}
     {% assign artwork = section.art | default: 'journey' %}
-    {% unless page.url == '/' %}
+    {% unless page.url == '/' or page.url == '/experience/' %}
     <div class="panorama">
       <img src="{{ '/assets/images/atlas/' | append: artwork | append: '.webp' | relative_url }}" alt="" fetchpriority="high">
       <div><a class="eyeline" href="{{ '/' | relative_url }}#world"><svg aria-hidden="true"><use href="#map"/></svg>World map</a>
