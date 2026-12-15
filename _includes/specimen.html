@@ -1,0 +1,21 @@
+<section class="specimen" aria-labelledby="model-title">
+  <div class="model">
+    <canvas width="560" height="440" aria-label="Rotating schematic of a cubic perovskite lattice"></canvas>
+    <small>Idealised model · Not to scale</small>
+  </div>
+  <div>
+    <h3 id="model-title">Inside a perovskite</h3>
+    <div class="switches" role="group" aria-label="Crystal configurations">
+      <button aria-pressed="true">ABO₃</button>
+      <button aria-pressed="false">Oxygen vacancy</button>
+      <button aria-pressed="false">Exsolution</button>
+    </div>
+    <div aria-live="polite">
+      <p>In an ideal cubic perovskite, oxygen ions (ivory) surround each B-site cation (gold) in an octahedron. A-site cations (teal) occupy the corners of the unit cell. <a href="/research/#functional-materials">Functional oxides →</a></p>
+      <p hidden>An oxygen vacancy leaves a lattice site unoccupied, marked here by a ring. In proton-conducting oxides, water can react with oxygen vacancies to form hydroxyl defects. <a href="/research/#proton-ceramics">Hydration and defects →</a></p>
+      <p hidden>Under reducing conditions, metal ions in some perovskites can form nanoparticles at the oxide surface. I study how point defects affect this process. <a href="/research/#nanoparticle-exsolution">Metal exsolution →</a></p>
+    </div>
+    <label>Rotate <input type="range" min="0" max="360" value="32" aria-label="Rotate the lattice"></label>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/specimen.js' | relative_url }}"></script>

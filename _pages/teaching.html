@@ -1,12 +1,18 @@
 ---
-layout: archive
-title: "Teaching"
+layout: default
+title: Teaching
+excerpt: Workshop notes, practical guides and recordings on diffraction, total scattering, XAS and atomistic modelling.
 permalink: /teaching/
-author_profile: true
 ---
-
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<main class="research-home letter">
+  <h1>Teaching</h1>
+  <p>These workshop slides, practical exercises and recordings follow the path from raw diffraction and absorption data to structural models.</p>
+  <h2>Diffraction and total scattering</h2>
+  <p>Start with the <a href="/software/#xrd-pdf-xas-workshop">materials characterisation workshop</a>. Follow the <a href="/software/#fit2d-macro-video">Fit2D demonstration</a> to reduce diffraction data, then explore <a href="/software/#topas-bm01-sop">Rietveld refinement in TOPAS</a>.</p>
+  <p>For large-box modelling, work through the <a href="/software/#gsasii-rmc-tutorial">GSAS-II tutorial</a> and watch <a href="/software/#rmcprofile-video">Running RMCProfile fits</a>.</p>
+  <h2>X-ray absorption spectroscopy</h2>
+  <p>Follow my demonstrations of <a href="/software/#athena-exafs-video">processing Co spectra in Athena</a> and <a href="/software/#artemis-exafs-video">fitting EXAFS in Artemis</a>. The <a href="/software/#xas">XAS collection</a> includes school lectures and hands-on exercises.</p>
+  <h2>Computational materials science</h2>
+  <p>The <a href="/vasp-wiki/">UiO VASP Wiki</a> preserves the group's computational notes. Treat its cluster instructions as historical. For modelling tools, see <a href="/software/#modelling">atomistic modelling</a>.</p>
+  {% for post in site.teaching reversed %}{% include archive-single.html %}{% endfor %}
+</main>

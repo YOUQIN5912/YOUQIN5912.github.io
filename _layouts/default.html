@@ -1,31 +1,41 @@
 ---
-layout: compress
 ---
-
 {% include base_path %}
-
+{% assign regions = site.data.navigation.main | concat: site.data.navigation.more | concat: site.data.navigation.contact %}
+{% assign region_url = page.url %}
+{% if page.layout == 'vasp-wiki' %}{% assign region_url = '/vasp-wiki/' %}{% endif %}
+{% if page.collection == 'publications' %}{% assign region_url = '/publications/' %}{% endif %}
+{% assign section = regions | where: "url", region_url | first %}
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="en" class="no-js">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <meta name="theme-color" content="#092829">
+    <meta property="og:image" content="{{ '/assets/images/atlas/gateway.webp' | absolute_url }}">
+    <script defer src="{{ '/assets/js/atlas.js' | relative_url }}"></script>
   </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
+  <body class="atlas{% if page.url == '/' %} at-gateway{% endif %}">
+    <a class="atlas-skip" href="#reading">Skip to content</a>
+    {% include atlas-icons.html %}
     {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+    {% assign artwork = section.art | default: 'journey' %}
+    {% unless page.url == '/' %}
+    <div class="panorama">
+      <img src="{{ '/assets/images/atlas/' | append: artwork | append: '.webp' | relative_url }}" alt="" fetchpriority="high">
+      <div><a class="eyeline" href="{{ '/' | relative_url }}#world"><svg aria-hidden="true"><use href="#map"/></svg>World map</a>
+      <p>{{ section.scene | default: 'Field Notes' }}</p></div>
     </div>
-
-    {% include scripts.html %}
-
+    {% endunless %}
+    <div id="reading" tabindex="-1">{{ content }}</div>
+    <footer class="trail-footer">
+      <a class="wordmark" href="{{ '/' | relative_url }}"><svg aria-hidden="true"><use href="#gem"/></svg>{{ site.title }}</a>
+      <nav aria-label="Academic resources">
+        {% for item in site.data.navigation.more %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}
+        <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      </nav>
+      <small>© {{ site.time | date: '%Y' }} {{ site.name }} · <a href="https://github.com/{{ site.author.github }}">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">Feed</a> · <a href="/sitemap/">Sitemap</a> · Built with <a href="https://jekyllrb.com/">Jekyll</a> and <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a></small>
+    </footer>
   </body>
 </html>

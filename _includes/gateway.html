@@ -1,0 +1,51 @@
+<section class="gateway" aria-labelledby="bo-jiang">
+  <div class="landscape">
+    <img src="{{ '/assets/images/atlas/gateway.webp' | relative_url }}" alt="" width="1672" height="941" fetchpriority="high">
+    <div class="sunbeam"></div>
+    <a class="beacon" href="{{ '/research/' | relative_url }}" aria-label="Explore the Crystal Realm"><span>Research</span></a>
+  </div>
+  <div class="motes" aria-hidden="true"></div>
+  <div class="intro">
+    <p class="eyeline"><svg aria-hidden="true"><use href="#star"/></svg>The Gateway</p>
+    <h1 id="bo-jiang">{{ site.author.name }}</h1>
+    <p class="role">Materials Researcher</p>
+    <p class="affiliation">University of Oslo</p>
+    <p class="focus">I study how atomic structure and defects shape the properties of functional and energy materials.</p>
+    <div class="actions">
+      <a href="#world"><svg aria-hidden="true"><use href="#compass"/></svg>Explore the world</a>
+      <a href="{{ '/publications/' | relative_url }}"><svg aria-hidden="true"><use href="#book"/></svg>Publications</a>
+    </div>
+  </div>
+  <div class="hud">
+    <div class="profiles">
+      <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+      <a href="{{ site.author.orcid }}" aria-label="ORCID" title="ORCID"><span aria-hidden="true">iD</span></a>
+      <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+      <a href="mailto:{{ site.author.email }}" aria-label="Email Bo Jiang" title="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+    </div>
+    <a class="scroll-cue" href="#world">Scroll to explore<svg viewBox="0 0 26 18" aria-hidden="true"><path d="m2 3 11 8L24 3M6 11l7 5 7-5"/></svg></a>
+    <div class="controls">
+      <button id="ambience" aria-label="Ambient sound" aria-pressed="false" title="Enable ambient sound"><svg aria-hidden="true"><use href="#silent"/></svg></button>
+      <button id="motion" aria-label="Scene motion" aria-pressed="true" title="Pause scene motion"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+    </div>
+  </div>
+</section>
+{% assign destinations = site.data.navigation.main | concat: site.data.navigation.more | concat: site.data.navigation.contact %}
+<section class="world" id="world" aria-labelledby="map-title">
+  <div>
+    <p class="eyeline"><svg aria-hidden="true"><use href="#compass"/></svg>World map</p>
+    <h2 id="map-title">Choose a destination</h2>
+    <nav aria-label="World map directory">
+      {% for item in destinations %}{% if item.pin %}
+      <a href="{{ item.url | relative_url }}">{{ item.title }} <span>{{ item.scene }}</span></a>
+      {% endif %}{% endfor %}
+    </nav>
+    <a class="notes-link" href="#home-research">Continue to research ↓</a>
+  </div>
+  <div class="island">
+    <img src="{{ '/assets/images/atlas/island.webp' | relative_url }}" width="1536" height="1024" loading="lazy" alt="An island of libraries, crystal caverns and research outposts">
+    {% for item in destinations %}{% if item.pin %}
+    <a style="left:{{ item.pin[0] }}%;top:{{ item.pin[1] }}%" href="{{ item.url | relative_url }}" aria-label="{{ item.scene }} — {{ item.title }}"><span>{{ item.title }}</span></a>
+    {% endif %}{% endfor %}
+  </div>
+</section>
