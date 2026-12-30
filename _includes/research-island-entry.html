@@ -1,0 +1,53 @@
+<style>
+  #island-entry {
+    position:absolute; z-index:3; bottom:calc(4% + 68px); right:4.6%; display:inline-flex;
+    align-items:center; gap:10px; padding:0 17px; min-height:48px;
+    color:#fff2cb; background:linear-gradient(110deg,#06282df5,#0b4245e8);
+    border:1px solid #f1d397; border-radius:30px; box-shadow:0 3px 14px #031d2638;
+    font:600 15px/1.25 "Segoe UI","PingFang SC",sans-serif; touch-action:manipulation;
+  }
+  #island-entry svg { color:var(--gold); width:26px; height:26px }
+  #island-entry svg:last-child { width:16px; height:16px; stroke-width:2 }
+  #island-entry:hover, #island-entry:focus-visible { background:#165353; color:white }
+  .gateway[data-part]:not([data-part="0"]) #island-entry { display:none }
+
+  @media(min-width:1051px) and (max-height:630px) {
+    #island-entry { bottom:auto; top:calc(100svh - 66px) }
+  }
+  @media(max-width:760px),(max-aspect-ratio:9/10),(max-width:1050px) and (max-height:630px) {
+    #island-entry { top:78px; bottom:auto; left:5%; right:auto; min-height:44px; gap:7px; font-size:14px; padding:0 13px }
+    #island-entry svg { width:22px; height:22px }
+  }
+  @media(min-width:761px) and (max-width:1050px) and (max-height:630px) {
+    #island-entry { top:86px; left:6% }
+  }
+  @media(max-width:420px) {
+    #island-entry { font-size:13px; gap:6px; padding:0 10px }
+    #island-entry svg:last-child { display:none }
+  }
+  @media print { #island-entry { display:none } }
+</style>
+<a id="island-entry" href="{{ '/island/' | relative_url }}" lang="en">
+  <svg aria-hidden="true" viewBox="0 0 32 32">
+    <path d="M2 17l8-4 6-9 6 9 8 4-14 5zM6 20l10 9 10-9M10 13l4 1 2-3 3 3 3-1M16 22v7M3 9h5M24 6h5M26.5 3.5v5"/>
+  </svg>
+  <span>Research Island</span>
+  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+</a>
+<script>
+  (() => {
+    const entry = document.getElementById('island-entry')
+    function updateEntry() {
+      let zh = /^zh/i.test(navigator.language)
+      try {
+        const saved = localStorage.getItem('research-island.language')
+        if (saved === 'zh' || saved === 'en') zh = saved === 'zh'
+      } catch {}
+      entry.lang = zh ? 'zh-CN' : 'en'
+      entry.querySelector('span').textContent = zh ? '进入科研天空岛' : 'Research Island'
+    }
+    updateEntry()
+    addEventListener('pageshow', updateEntry)
+    addEventListener('storage', updateEntry)
+  })()
+</script>

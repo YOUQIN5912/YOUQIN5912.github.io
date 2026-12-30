@@ -1,0 +1,314 @@
+<!doctype html><html lang="zh-CN">
+<head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>科研天空岛 · Bo Jiang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#cddbe3;color:#203643;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;user-select:none}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,nav{position:fixed;display:flex;align-items:center;gap:5px}header{top:24px;left:2.5vw;gap:11px;pointer-events:none}
+header,nav{background:#fffffff0;border-radius:28px;padding:4px;box-shadow:0 2px 18px #16293416}
+header{padding:9px 16px 9px 11px}header svg{height:26px;color:#346c70}b{font-size:16px}small{font-size:12px;letter-spacing:1px;color:#49606a;border-left:1px solid #bdcaca;padding-left:11px}
+nav{top:24px;right:2.5vw}button{font:inherit;cursor:pointer;border:0;background:none;border-radius:22px;padding:9px 15px;color:inherit}button:hover{background:#e1ebeb}button[aria-pressed=true]{background:#20454c;color:white}
+footer{bottom:21px;left:50%;transform:translateX(-50%);border-radius:22px;background:#183339e8;padding:11px 20px;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none}
+#touch{display:none}#stick,#jump{position:fixed;bottom:56px;touch-action:none;border:1px solid #ffffffb0;background:#18333974;color:white}
+#stick{width:104px;height:104px;left:6vw;border-radius:50%;display:grid;place-items:center}#thumb{border-radius:50%;background:white;width:38px;height:38px}
+#jump{right:6vw;width:70px;height:70px;border-radius:50%;bottom:70px}
+@media(pointer:coarse){body[data-mode=play] #touch{display:block}footer{bottom:10px;padding:7px 16px}}
+@media(max-width:760px){header{top:12px;padding:5px 10px;gap:5px}b{font-size:13px}header small{display:none}nav{top:12px;gap:0}button{font-size:12px;padding:7px 9px}footer{font-size:11px}}
+@media(max-width:435px){header svg{display:none}header{top:15px;padding:7px}button{padding:7px}footer{white-space:normal;text-align:center;width:max-content;max-width:92vw}}
+
+header{color:white;background:none;box-shadow:none;text-shadow:0 1px 4px #203749e0,0 0 10px #223a4899;padding:4px;gap:12px}
+header svg{height:36px;color:#fffbe3;filter:drop-shadow(0px 1px 3px #184555a1)}
+header b{font:600 22px "Songti SC",serif;letter-spacing:2px}
+header small{display:none}
+nav{background:#173743cc;color:#fffdf4;backdrop-filter:blur(10px);border:1px solid #ffffff44}
+nav button[aria-pressed=true]{background:#fff8e8;color:#244a50}
+nav button:hover:not([aria-pressed=true]){background:#ffffff21}
+footer{background:#142f3ecc;color:#fff9e9;letter-spacing:.045em}
+.hideHud header,.hideHud nav,.hideHud footer{display:none}
+@media(max-width:760px){header b{font-size:16px}header svg{height:23px}}
+
+#language{font-size:13px;font-weight:600;letter-spacing:.05em;color:#ffe5a6;padding-inline:13px}
+#language:before{content:"";position:absolute;border-left:1px solid #efd8aa60;height:16px;margin-left:-12px}
+html[lang=en] header b{font-family:Georgia,serif;letter-spacing:.01em}
+@media(max-width:840px){header{left:12px;top:12px}header b{font-size:17px}nav{right:10px;top:10px;gap:0}button,#language{padding:8px 9px;font-size:12px}footer{white-space:normal;width:max-content;max-width:95vw;text-align:center}}
+@media(max-width:645px){nav{top:53px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}header{left:50%;transform:translateX(-50%);white-space:nowrap}header svg{display:block}button,#language{padding:8px 7px}#language:before{margin-left:-6px}footer{line-height:1.55}}
+@media(max-width:355px){nav button,#language{padding:7px 5px;font-size:11px}}
+#guide,#inspect{display:flex;align-items:center;gap:9px;position:fixed;background:linear-gradient(125deg,#17444aee,#102e3cef);box-shadow:0 3px 13px #16303744;color:#fff6de;border:1px solid #f9d795ad;padding:10px 17px;font-size:14px}
+#guide{right:2.5vw;top:85px}#guide svg{width:19px;color:#ffe3a5}#inspect{bottom:82px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#inspect[hidden],.hideHud #inspect,.hideHud #guide{display:none}
+#inspect kbd{color:#173841;background:#ffe9ad;padding:3px 6px;border-radius:4px}
+#book{color:#fff5d9;padding:0;border:1px solid #e5c17a;border-radius:20px;width:min(425px,94vw);max-width:94vw;max-height:94dvh;background:radial-gradient(ellipse at 90% 0,#205054,#112d38 64%);margin:auto max(3vw,16px) auto auto;box-shadow:0 20px 80px #00132966}
+#book::backdrop{background:linear-gradient(90deg,#0822360d,#081a2a55)}
+#book>section{display:flex;flex-direction:column;max-height:93dvh}
+#book .bar,.actions,.directory>div,.switches,.contacts{display:flex;align-items:center;gap:7px}
+#book .bar{padding:10px 12px;border-bottom:1px solid #ebd19550}
+#book .bar button{padding:7px 10px;font-weight:500;color:#ffe2a3}
+#bookClose{font-size:23px;line-height:1}#back{margin-right:auto}
+#book button:hover,#guide:hover,#inspect:hover{background-color:#31656a;filter:brightness(1.14)}
+#pages{padding:21px 24px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b49255 transparent}
+#pages .tag{font-size:12px;color:#f4cd86;letter-spacing:1.6px}
+#book h2,#book h3{font-family:Georgia,"Songti SC",serif;line-height:1.26;margin:8px 0 15px}
+#book h2{font-size:30px;font-weight:600}#book h3{font-size:21px;margin:20px 0 8px}
+#pages p{line-height:1.72;color:#e2eeeb;margin:0 0 17px;white-space:pre-line}
+#pages .lead{color:#b8d5d4;margin:-9px 0 10px}
+.directory>div{border-top:1px solid #cce8df27}
+.directory button{display:flex;text-align:left;align-items:center;gap:15px;padding:8px 5px;color:#fff3d5;border-radius:4px}
+.directory button:first-child{flex:1;font-weight:600}
+.directory button:last-child{color:#efcb88;font-size:13px;padding:10px}
+.directory small{display:block;color:#a6cacb;border:none;padding:3px 0 0;letter-spacing:0;font-weight:400}
+.directory em{color:#e8bc74;font:italic 17px Georgia}
+#pages .plate{position:relative;border-radius:12px;overflow:hidden;border:1px solid #ecc77d73;background:radial-gradient(ellipse,#1e515a,#0a222e)}
+.plate img,.plate canvas{width:100%;aspect-ratio:15/7;display:block;object-fit:cover}
+.plate span{display:block;text-align:center;color:#c8dedd;padding-bottom:10px;font-size:12px;pointer-events:none}
+.switches,.actions,.contacts{flex-wrap:wrap}
+.switches{margin-top:14px;gap:5px}
+.switches button{font-size:13px;padding:7px 10px;background:#ffffff0c;color:#c7dcda;border:1px solid #d7e8dd42}
+.switches button[aria-pressed=true],.actions button{background:#f7d894;color:#193542}
+.actions{padding-top:15px;border-top:1px solid #ffe0a040;gap:12px}
+.actions button{margin-left:auto;font-size:13px}
+#book a{color:#f8da99;text-decoration:none;font-size:13px}#book a:hover{text-decoration:underline}
+.contacts{margin-bottom:16px;gap:12px}.contacts a:first-child{width:100%}
+@media(max-width:645px){#guide{top:103px;right:12px;font-size:12px;padding:7px 10px}#book{margin:auto}#pages{padding:16px}#book h2{font-size:24px}#inspect{bottom:23%}}
+@media(pointer:coarse){#inspect kbd{display:none}#inspect{bottom:24%}}
+body:has(#book[open]) :is(nav,footer,#guide,#inspect,#touch){visibility:hidden}
+/* P8 · brass rim, ivory glyphs and transparent sea green */
+:root{--brass:#f7d794;--deep:#122f38;--cream:#fff7df;--edge:clamp(14px,2.4vw,42px)}
+body[data-loaded=true] footer{display:none}
+header{top:var(--edge);left:var(--edge);transform:none}
+header svg{height:40px}header b{font-size:clamp(20px,1.7vw,28px)}
+nav{right:var(--edge);top:var(--edge);left:auto;transform:none;background:none;box-shadow:none;border:none;padding:0;gap:8px;backdrop-filter:none}
+nav button,nav #guide,nav #language{display:grid;place-items:center;position:static;width:40px;height:40px;padding:0;border-radius:50%;color:var(--cream);background:#0e303fcd;box-shadow:inset 0 0 0 1.5px #ffdf9caa,0 2px 6px #00152147;font:600 14px Georgia,serif}
+nav button[aria-pressed=true]{color:#20444a;background:linear-gradient(#fffbe3,#f5dba4)}
+nav #guide{margin-left:6px}
+nav #language{font:600 13px -apple-system,sans-serif}nav #tips{font-size:20px}
+nav #language:before{display:none}
+nav button:not([aria-pressed=true]):hover,nav #guide:hover,nav #language:hover,#tracking button:hover{background:#235c61}
+nav svg,nav #guide svg,#atlas svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:inherit}
+nav span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+nav button:hover:after,nav button:focus-visible:after{content:attr(title);position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;border:1px solid #edcd8e80;background:#12303de8;color:var(--cream);padding:7px 13px;border-radius:14px;font:13px -apple-system,sans-serif}
+#minimap{position:fixed;right:var(--edge);bottom:var(--edge);width:clamp(164px,16vw,268px);aspect-ratio:1;border-radius:50%;padding:5px;background:linear-gradient(135deg,#fff6c8,#c79b54 46%,#ffe59b 65%,#b88036);box-shadow:0 3px 12px #13242380,0 0 0 1px #745628;transition:transform .18s}
+#minimap:hover{transform:scale(1.035)}
+#radar{width:100%;border-radius:50%;border:2px solid #644d30;cursor:pointer}
+#minimap:before{content:"";position:absolute;inset:7px;border-radius:50%;box-shadow:inset 0 0 14px #163b3d88;outline:1px solid #fff0ad}
+.north,#minimap kbd{position:absolute;color:#ffebaf;background:#153842;border:1px solid #efc484;display:grid;place-items:center;font:bold 14px Georgia;border-radius:50%;width:25px;height:25px;box-shadow:0 2px 6px #1133424d}
+.north{top:-8px;left:50%;transform:translateX(-50%)}
+#minimap kbd{right:6%;bottom:6%;font:600 12px -apple-system,sans-serif}
+#tracking,#snack{position:fixed;left:var(--edge);top:calc(var(--edge) + 56px);display:flex;align-items:center;background:#102f3fe6;color:var(--cream);box-shadow:0 2px 12px #0002;border:1px solid #ffd585aa;border-radius:28px}
+#tracking[hidden],#snack[hidden],body:not([data-mode=play]) :is(#minimap,#tracking,#snack),.hideHud :is(#minimap,#tracking,#snack,#touch),body:has(dialog[open]) :is(#minimap,#tracking,#snack,#touch,nav,#inspect){display:none!important}
+#tracking button{display:flex;align-items:center;gap:9px;padding:10px 13px;font-size:14px}
+#tracking #end{font-size:21px;line-height:1;padding:9px 14px 9px 10px}
+#needle{width:20px;height:20px;fill:#5bf1d9;stroke:white;stroke-width:1}
+#tracking b{color:var(--brass);font:600 14px Georgia;white-space:nowrap}
+#snack{padding:10px 17px}
+#inspect{bottom:9%}
+#atlas,#controls{margin:auto;padding:0;width:min(980px,94vw,144vh);max-width:96vw;max-height:96dvh;background:radial-gradient(ellipse at 10% 0,#29575a,var(--deep) 68%);border:1px solid #f0cd87;border-radius:20px;color:var(--cream);box-shadow:0 15px 66px #0c2535a3}
+#atlas::backdrop,#controls::backdrop{background:#0b233e73;backdrop-filter:blur(4px)}
+.atlasBar,.mapfoot{display:flex;align-items:center;padding:12px 20px;gap:12px}
+.atlasBar h2{margin:0 auto 0 0;font:600 23px Georgia,"Songti SC",serif;letter-spacing:1px}
+.atlasBar button{border:1px solid #ffe0a355;color:var(--brass);padding:8px 13px}
+.atlasBar [data-close]{font:23px/1 Georgia;padding:5px 10px}
+#you{font-size:13px;color:#c2dcdb}
+#you:before{content:"";display:inline-block;vertical-align:-2px;background:#16eaca;clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%);width:14px;height:15px;margin-right:7px}
+.mapbody{display:grid;grid-template-columns:minmax(0,1fr) 27%;margin:0 16px;gap:14px}
+#paper{position:relative;align-self:center;border:2px solid #dab977;border-radius:14px;overflow:hidden}
+#chart{width:100%;height:auto;cursor:default}
+#paper .north{top:12px;left:26px}
+#pins button{position:absolute;transform:translate(-50%,-50%);padding:0;display:grid;place-items:center;background:var(--deep);border:2px solid #fff2c1;color:#fff5da;border-radius:50%;box-shadow:0 2px 5px #12273785;width:clamp(25px,3.8vw,38px);aspect-ratio:1}
+#pins button[aria-pressed=true],#pins button:hover{background:#ad4422;border-color:white;box-shadow:0 0 0 4px #ffbf3b,0 2px 12px #6e4519;z-index:1}
+#atlas #pins svg{width:63%}
+#places{display:flex;flex-direction:column;height:100%;min-height:0;overflow:auto;gap:2px;scrollbar-width:thin;scrollbar-color:#ddc593 transparent}
+#places button{display:flex;align-items:center;gap:10px;border-radius:9px;flex:1;padding:4px 12px;text-align:left;font-size:14px;color:#e6eddd}
+#places button span{flex:1}
+#places svg{color:var(--brass);flex-shrink:0}
+#places [aria-pressed=true],#start{background:linear-gradient(115deg,#fff0bf,#ebc47f);color:var(--deep);font-weight:600}
+#places [aria-pressed=true] svg{color:inherit}
+#atlas button:hover,#controls button:hover{background-color:#488082}
+.mapfoot{padding:17px 20px}.mapfoot div{flex:1}
+#spot{display:block;font:600 20px Georgia,"Songti SC",serif}
+#topic{display:block;padding:3px 0 0;letter-spacing:.03em;color:#aed3d1;border:0}
+#metres{color:var(--brass);font:600 17px Georgia}
+.mapfoot button{padding:11px 20px;border:1px solid #fbd78a77}
+#start:disabled{opacity:.55;cursor:default}
+#controls{width:min(425px,94vw)}
+#helpBody{padding:0 20px}
+#helpBody div{display:flex;gap:16px;align-items:center;border-top:1px solid #fff2;padding:10px 0}
+#helpBody kbd{min-width:78px;text-align:center;color:var(--brass)}
+#screenHint{margin:10px 20px 20px;color:#b4dcda;line-height:1.6}
+@media(max-width:840px),(max-height:590px){
+ nav{gap:5px}nav button,nav #guide,nav #language{width:33px;height:33px;margin:0;font-size:12px}
+ nav svg,nav #guide svg{width:17px}
+ header{gap:6px}header svg{height:26px}header b{font-size:17px}
+ #minimap{width:138px}
+ #places button{font-size:12px;padding:4px;gap:6px}
+ #atlas #places svg{width:16px}
+ .mapbody{margin:0 9px;gap:8px;grid-template-columns:minmax(0,1fr) 29%}
+ .atlasBar,.mapfoot{padding:9px 12px;gap:7px}
+ .mapfoot button{padding:9px 13px;font-size:13px}
+}
+@media(max-width:665px){
+ header{left:50%;transform:translateX(-50%);white-space:nowrap}
+ nav{top:55px;left:50%;transform:translateX(-50%);width:max-content}
+ #tracking,#snack{top:100px;left:50%;transform:translateX(-50%);white-space:nowrap}
+ #tracking button{font-size:12px;padding:7px 8px;gap:6px}
+ #minimap{width:115px;padding:3px}
+ #minimap:before{inset:5px}.north,#minimap kbd{width:19px;height:19px;font-size:11px}
+ #atlas{width:95vw}
+ .mapbody{display:block}
+ #places{display:grid;grid-template-columns:1fr 1fr;height:auto;max-height:24dvh;margin-top:8px}
+ #places button{min-height:34px}
+ #pins button{width:26px}
+ .atlasBar h2{font-size:18px}
+ #spot{font-size:17px}
+ #topic{font-size:11px}
+ .mapfoot{display:grid;grid-template-columns:1fr 1fr}
+ #metres{text-align:right}
+ #atlas #you{font-size:11px}
+}
+@media(pointer:coarse){
+ #minimap{top:calc(var(--edge) + 50px);bottom:auto;width:116px}
+ #minimap kbd,nav button:after{display:none}
+ #inspect{bottom:23%}
+}
+@media(pointer:coarse) and (max-width:665px){#minimap{top:151px;width:102px}}
+@media(max-height:500px){#minimap{width:98px}#inspect{bottom:12px}.mapbody{grid-template-columns:minmax(0,1fr) 31%}#places{max-height:55vh}#atlas{width:min(94vw,134vh)}}
+
+body:not([data-loaded])>:not(#boot,#home){visibility:hidden}
+body>canvas{position:fixed;inset:0}
+#boot{inset:0;transform:none;flex-direction:column;justify-content:center;pointer-events:auto;gap:16px;white-space:normal;width:100%;max-width:none;border-radius:0;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#246567,#102b39 75%);color:#ffedbf}
+#boot svg{height:60px}
+#boot strong{font:600 30px Georgia,"Songti SC",serif;letter-spacing:.08em}
+#status{color:#e5efec;font-size:14px}
+#bootLang{color:#fff3ce;background:#16414c;min-width:52px;min-height:42px;position:absolute;right:max(6vw,env(safe-area-inset-right));top:max(5vh,env(safe-area-inset-top));border:1px solid #ffeac175}
+#boot progress{appearance:none;width:min(265px,70vw);height:4px;border:0;border-radius:5px;overflow:hidden}
+#progress::-webkit-progress-bar{background:#11303a}
+#progress::-webkit-progress-value{background:#ffdc94;transition:width .18s}
+#progress::-moz-progress-bar{background:#ffdc94}
+#bootLang:hover{background:#285963}
+#retry{background:#ffe6ac;color:#122e39}
+/* Keep native safe areas outside the thumb targets. The 3D viewport stays edge-to-edge. */
+:root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);--vhSafe:calc(100dvh - var(--top) - var(--bottom))}
+html,body{overscroll-behavior:none;width:100%;height:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body>canvas,#touch{ -webkit-touch-callout:none }
+#controls .atlasBar{background:#143842;position:sticky;top:0}
+#screenHint{display:none}
+@media(pointer:coarse){
+ header{top:calc(10px + var(--top));left:calc(var(--left) + 14px)}
+ nav{top:calc(10px + var(--top));right:calc(14px + var(--right));gap:6px}
+ nav button,nav #guide,nav #language{width:40px;height:40px;margin:0}
+ nav svg,nav #guide svg{width:20px}
+ #tracking,#snack{left:calc(14px + var(--left));top:calc(60px + var(--top))}
+ #minimap{top:calc(72px + var(--top));right:calc(14px + var(--right))}
+ #jump,#stick{bottom:calc(50px + var(--bottom));background:linear-gradient(150deg,#173e50b0,#0b293bd4);border:2px solid #f5d9a5cc;box-shadow:0 3px 12px #0b2b364d,inset 0 0 0 4px #193c4544;color:#ffefca}
+ #stick{left:calc(6vw + var(--left));width:106px;height:106px}
+ #thumb{width:36%;height:36%;background:radial-gradient(circle at 35% 28%,#ffffed,#efce89);border:2px solid #fff4d5;box-shadow:0 2px 7px #0b2336aa}
+ #stick:before{content:"";position:absolute;inset:10px;border:1px solid #fff3cd66;border-radius:50%}
+ #jump{right:calc(6vw + var(--right));bottom:calc(61px + var(--bottom));width:84px;height:84px;display:grid;align-content:center;justify-items:center;gap:4px;font-size:14px;font-weight:600}
+ #jump:before{content:"";width:22px;height:17px;background:currentColor;clip-path:polygon(50% 0,100% 55%,100% 77%,50% 28%,0 77%,0 55%)}
+ #jump:active{background:#286d6e}
+ #atlas,#controls,#book{max-height:calc(var(--vhSafe) - 18px);max-width:calc(100vw - var(--left) - var(--right) - 18px);top:var(--top);bottom:var(--bottom);overscroll-behavior:contain}
+ #book>section{max-height:calc(var(--vhSafe) - 22px)}
+ #book .bar button,#atlas .atlasBar button,#controls [data-close]{min-height:40px;min-width:40px}
+ #pages{padding:16px 18px 22px}
+ #book .actions{gap:9px}
+ .switches button,.actions button{min-height:37px}
+ #places button{min-height:38px}
+ #screenHint{display:block}
+ #helpBody kbd{font:600 14px -apple-system,sans-serif}
+ #mapLanguage,#warp,#start{min-height:40px}
+ #inspect{bottom:calc(175px + var(--bottom))}
+}
+@media(pointer:coarse) and (max-width:665px) and (orientation:portrait){
+ header{left:50%;transform:translateX(-50%);max-width:98vw}
+ nav{top:calc(var(--top) + 52px);left:50%;transform:translateX(-50%);gap:clamp(4px,1.65vw,9px)}
+ nav button,nav #guide,nav #language{width:clamp(36px,10.7vw,44px);height:clamp(36px,10.7vw,44px)}
+ #tracking,#snack{top:calc(var(--top) + 104px);left:50%;transform:translateX(-50%)}
+ #minimap{width:clamp(100px,28vw,128px);top:calc(119px + var(--top));transition:top .2s}
+ body:has(#tracking:not([hidden]),#snack:not([hidden])) #minimap{top:calc(157px + var(--top))}
+ #atlas .atlasBar{padding:6px 9px;gap:6px}
+ #atlas .atlasBar h2{font-size:17px}
+ #places{max-height:clamp(86px,calc(var(--vhSafe) - 83vw - 195px),244px)}
+ #places button{min-height:36px}
+ .mapfoot{gap:6px;padding:9px 12px}
+ #paper{max-width:calc(var(--vhSafe) * .59);margin:auto}
+ #pins button{width:clamp(23px,7vw,32px)}
+}
+@media(pointer:coarse) and (max-width:365px){
+ #atlas #you{display:none}
+ #stick{width:94px;height:94px}
+ #jump{width:76px;height:76px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ header{left:calc(var(--left) + 12px);transform:none;gap:6px;max-width:39vw;white-space:normal}
+ header b{font-size:clamp(13px,2.1vw,18px)}
+ nav{left:auto;right:calc(12px + var(--right));transform:none;gap:5px}
+ nav button,nav #guide,nav #language{width:clamp(32px,5.8vw,40px);height:clamp(32px,5.8vw,40px)}
+ #tracking,#snack{left:calc(12px + var(--left));transform:none;top:calc(57px + var(--top))}
+ #tracking button{font-size:12px;padding:7px 9px}
+ #minimap{width:clamp(78px,24dvh,106px);top:calc(68px + var(--top));padding:3px}
+ #stick{width:clamp(80px,25dvh,100px);height:clamp(80px,25dvh,100px);bottom:calc(21px + var(--bottom))}
+ #jump{width:72px;height:72px;bottom:calc(26px + var(--bottom))}
+ #inspect{bottom:calc(16px + var(--bottom))}
+ #atlas{width:min(94vw,calc(var(--vhSafe)*1.78))}
+ #atlas .atlasBar,.mapfoot{padding:5px 12px;display:flex;gap:7px}
+ #atlas .atlasBar h2,#spot{font-size:17px}
+ .mapbody{display:grid;grid-template-columns:minmax(0,1fr) 34%;height:calc(var(--vhSafe) - 125px)}
+ #paper{width:100%;max-width:calc((var(--vhSafe) - 130px)*1.175);justify-self:center}
+ #places{display:flex;flex-direction:column;height:100%;max-height:none;margin:0}
+ #places button{min-height:35px;flex-shrink:0}
+ #pins button{width:clamp(20px,6.6dvh,30px)}
+ #book{margin:auto max(2vw,var(--right)) auto auto}
+ #book .bar{padding:4px 9px}
+ #pages .plate{max-height:134px}
+ .plate img,.plate canvas{height:109px;aspect-ratio:auto}
+ .plate canvas{width:auto;margin:auto;max-width:100%}
+}
+#home{position:fixed;z-index:2;left:var(--edge);bottom:var(--edge);display:flex;gap:9px;align-items:center;justify-content:center;color:var(--cream);background:#10333fe0;border:1px solid #ffdf9caa;box-shadow:0 2px 6px #00152147;border-radius:24px;text-decoration:none;font-weight:500;min-height:44px;padding:0 16px;touch-action:manipulation}
+#home svg{width:20px;stroke:var(--brass);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#home:hover{background:#235c61}
+#home:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.hideHud #home,body:has(dialog[open]) #home{display:none}
+@media(pointer:coarse),(max-width:665px){
+ #home{left:calc(10px + var(--left));top:calc(6px + var(--top));bottom:auto;width:44px;padding:0}
+ #home span,header svg{display:none}
+ header{left:calc(60px + var(--left));transform:none;max-width:calc(100vw - 116px)}
+}
+@media(max-width:665px) and (orientation:portrait){
+ header{left:50%;transform:translateX(-50%);justify-content:center}
+ header b{overflow:hidden;text-overflow:ellipsis}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ header{max-width:calc(100vw - 100px - var(--left) - var(--right) - 7 * clamp(32px,5.8vw,40px))}
+}
+</style>  <script type="module" crossorigin src="./assets/index-UkPd6y3z.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/engine-core-Cc6IfZW9.js">
+  <link rel="modulepreload" crossorigin href="./assets/renderer-DHModXEp.js">
+</head>
+<body>
+<a id="home" href="../" aria-label="返回主页"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg><span data-word="homepage">返回主页</span></a>
+<header><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 1 23 15 14 27 5 15zM5 15l9 3 9-3M14 1v26"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg><b id="location">科研天空岛</b><small>晴日</small></header>
+<nav>
+<button data-view="play"><svg viewBox="0 0 24 24"><path d="m12 2 9 20-9-5-9 5Z"/></svg><span data-word="play"></span></button>
+<button data-view="aerial"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6ZM2 13l10 6 10-6M2 17l10 6 10-6"/></svg><span data-word="aerial"></span></button>
+<button data-view="gateway"><svg viewBox="0 0 24 24"><path d="M3 21V11a9 9 0 0 1 18 0v10h-5V11a4 4 0 0 0-8 0v10ZM1 21h9m4 0h9M12 2v5"/></svg><span data-word="entry"></span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M3 4v7h7"/></svg><span data-word="reset"></span></button>
+<button id="guide"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span id="guideText"></span></button>
+<button id="tips">?</button><button id="language">EN</button>
+</nav>
+<div id="tracking" hidden><button id="reopen"><svg id="needle" viewBox="0 0 24 24"><path d="M12 1 21 22 12 17 3 22Z"/></svg><span id="destination"></span><b id="remaining"></b></button><button id="end">×</button></div>
+<div id="snack" role="status" hidden></div>
+<button id="minimap"><canvas id="radar" width="512" height="512"></canvas><span class="north">N</span><kbd>M</kbd></button>
+<dialog id="atlas" aria-labelledby="atlasTitle"><section>
+<div class="atlasBar"><h2 id="atlasTitle"></h2><span id="you"></span><button id="mapLanguage"></button><button data-close autofocus>×</button></div>
+<div class="mapbody">
+<div id="paper"><canvas id="chart" width="1206" height="1026"></canvas><div id="pins"></div><span class="north">N</span></div>
+<div id="places"></div></div>
+<div class="mapfoot"><div><b id="spot"></b><small id="topic"></small></div><strong id="metres"></strong><button id="warp"></button><button id="start"></button></div>
+</section></dialog>
+<dialog id="controls" aria-labelledby="helpTitle"><section><div class="atlasBar"><h2 id="helpTitle"></h2><button data-close autofocus>×</button></div><div id="helpBody"></div><p id="screenHint"></p></section></dialog>
+<div id="touch"><div id="stick"><div id="thumb"></div></div><button id="jump" data-word="jump">跳跃</button></div>
+<button hidden id="inspect"></button>
+<dialog id="book" aria-labelledby="back"><section><div class="bar"><button id="back"></button><button id="bookLang"></button><button id="bookClose" autofocus>×</button></div><div id="pages"></div></section></dialog>
+<footer id="boot"><button id="bootLang">EN</button>
+<svg viewBox="0 0 52 66" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 2 50 38 26 64 2 38ZM2 38l24 6 24-6M26 2v62"/></svg>
+<strong data-word="island">科研天空岛</strong><progress id="progress" max="100" value="3"></progress>
+<span id="status" role="status">正在进入天空岛…</span><button hidden id="retry" data-word="retry">重新加载</button></footer></body></html>
